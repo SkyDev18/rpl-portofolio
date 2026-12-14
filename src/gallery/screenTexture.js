@@ -15,21 +15,6 @@ export function coverRect(iw, ih, w, h) {
   };
 }
 
-/** Resolve image paths for localhost and GitHub Pages. */
-function resolveImageUrl(path) {
-  if (!path) return '';
-
-  if (/^https?:\/\//i.test(path)) {
-    return path;
-  }
-
-  const cleanPath = path
-    .replace(/^\/+/, '')
-    .replace(/^public\//, '');
-
-  return `${import.meta.env.BASE_URL}${cleanPath}`;
-}
-
 // Create one texture per project.
 export function createPlaceholderTexture(project, index) {
   const c = document.createElement('canvas');
@@ -62,6 +47,7 @@ export function createPlaceholderTexture(project, index) {
 
   const texture = new THREE.CanvasTexture(c);
 
+  // Load actual project image if available
   if (project.imageUrl) {
     texture.colorSpace = THREE.SRGBColorSpace;
 
@@ -85,6 +71,11 @@ export function createPlaceholderTexture(project, index) {
 
       texture.needsUpdate = true;
       texture.userData.imageLoaded = true;
+
+      console.log(
+        `[gallery] Image loaded: ${project.title}`,
+        project.imageUrl
+      );
     };
 
     img.onerror = () => {
@@ -93,7 +84,9 @@ export function createPlaceholderTexture(project, index) {
       );
     };
 
-    img.src = resolveImageUrl(project.imageUrl);
+    // config.js already resolves the Vite BASE_URL.
+    // Do not resolve the path a second time.
+    img.src = project.imageUrl;
   }
 
   return texture;
