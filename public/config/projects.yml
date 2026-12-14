@@ -53,7 +53,7 @@ projects:
   - id: "5"
     title: "AR Gambar"
     category: "Computer Vision"
-    image: "assets/"
+    image: "assets/ar-gambar.jpeg"
     description: "Proyek augmented reality berbasis Python yang menggunakan webcam untuk membuat gambar."
     technologies: ["Python", "Webcam"]
     status: "Selesai"
@@ -109,21 +109,21 @@ projects:
   - id: "13"
     title: "Scratch Pinball"
     category: "Games"
-    image: "assets/"
+    image: "assets/pinball.jpeg"
     description: "Permainan bergaya pinball yang dibuat menggunakan Scratch."
     technologies: ["Scratch"]
     status: "Selesai"
   - id: "14"
     title: "Scratch Flappy Cat"
     category: "Games"
-    image: "assets/"
+    image: "assets/flappy-cat.jpeg"
     description: "Permainan terinspirasi dari Flappy Bird dengan karakter kucing yang dibuat menggunakan Scratch."
     technologies: ["Scratch"]
     status: "Selesai"
   - id: "15"
     title: "Scratch Flappy Bird"
     category: "Games"
-    image: "assets/"
+    image: "assets/flappy-bird.jpeg"
     description: "Permainan bergaya Flappy Bird yang dibuat menggunakan Scratch."
     technologies: ["Scratch"]
     status: "Selesai"
