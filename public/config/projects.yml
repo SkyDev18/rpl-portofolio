@@ -104,7 +104,7 @@ projects:
     category: "Games"
     image: "assets/kong.png"
     description: "Game platformer yang mengharuskan pemain melompat melewati berbagai rintangan sambil mengumpulkan pisang."
-    technologies: ["Web Game Development"]
+    technologies: ["HTML", "CSS", "JavaScript"]
     status: "Selesai"
   - id: "13"
     title: "Scratch Pinball"
@@ -133,25 +133,25 @@ projects:
     image: "assets/"
     description: " "
     technologies: ["File Game"]
-    status: "public/assets/"
+    status: "Setelai"
   - id: "17"
     title: "Python Deteksi Angka"
     category: "Computer Vision"
     image: "assets/"
     description: "Proyek Python yang memanfaatkan webcam dan computer vision untuk mendeteksi angka."
-    technologies: ["Python", "OpenCV", "MediaPipe", "Webcam"]
+    technologies: ["Python", "Webcam"]
     status: "Selesai"
   - id: "18"
     title: "Python Foto Kita Blur"
     category: "Computer Vision"
     image: "assets/"
     description: "Proyek Python yang menggunakan webcam untuk menerapkan efek blur pada gambar kamera."
-    technologies: ["Python", "OpenCV", "MediaPipe", "Webcam"]
+    technologies: ["Python", "Webcam"]
     status: "Selesai"
   - id: "19"
     title: "Temple Run"
     category: "Games"
     image: "assets/temple.png"
     description: "Game endless runner yang mengharuskan pemain berlari, menghindari rintangan, dan mengumpulkan koin sejauh mungkin."
-    technologies: ["Python", "OpenCV", "NumPy", "MediaPipe", "Webcam"]
+    technologies: ["HTML", "CSS", "JavaScript"]
     status: "Selesai"
