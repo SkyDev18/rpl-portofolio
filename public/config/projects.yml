@@ -1,6 +1,6 @@
 website:
   name: "My World"
-  logo_text: "R"            # shown until (or instead of) the logo image
+  logo_text: "RPL"            # shown until (or instead of) the logo image
   logo_image: ""            # optional, e.g. "/assets/logo.png"  (file goes in public/assets/logo.png)
   welcome_title: "Welcome to My World."
   welcome_subtitle: "Explore my projects and creativity."
