@@ -1,0 +1,73 @@
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#203039;background:#e9eef0;font-synthesis:none;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body,#app{width:100%;height:100%;margin:0;overflow:hidden}
+body{overscroll-behavior:none}
+#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+
+/* ---- top bar -------------------------------------------------------------
+   Decision 1: the logo lives top-left and fades out together with the welcome overlay.
+   Decision 3: the auto toggle is subtle and only appears once exploring has started. */
+.topbar{position:fixed;z-index:5;top:0;left:0;width:100%;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.brand-mark,.glass-button{pointer-events:auto;backdrop-filter:blur(18px);background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.8);box-shadow:0 8px 30px #24394114}
+.brand-mark{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:750;transition:opacity .65s,visibility .65s}
+.brand-mark{overflow:hidden}
+.brand-mark img{width:100%;height:100%;object-fit:contain;padding:7px;box-sizing:border-box}
+.topbar-right{display:flex;align-items:center;gap:12px;transition:opacity .65s .2s,visibility .65s .2s}
+.mode-label,.eyebrow{font-size:10px;letter-spacing:.18em;font-weight:750}
+.mode-label{color:#667a82;transition:opacity .35s,color .35s}
+#app[data-mode="manual"] .mode-label{color:#4f6870}
+#app[data-mode="paused"] .mode-label{opacity:.6}
+.glass-button{border-radius:999px;padding:7px 13px;font-size:12px;color:#253941;font-weight:650;cursor:pointer;opacity:.72;transition:opacity .2s}
+.glass-button:hover,.glass-button:focus-visible{opacity:1}
+#app[data-phase="welcome"] .topbar-right{opacity:0;visibility:hidden;pointer-events:none}
+#app[data-phase="explore"] .brand-mark{opacity:0;visibility:hidden;pointer-events:none}
+
+/* ---- welcome -------------------------------------------------------------
+   The veil around the card is deliberately light (low opacity, small blur) so the moving corridor stays visible;
+   the central card itself (.welcome / .glass-surface) is unchanged. */
+.welcome-veil{position:fixed;inset:0;z-index:3;background:rgba(233,238,240,.08);backdrop-filter:blur(4px);transition:opacity .65s,visibility .65s;pointer-events:none}
+#app[data-phase="explore"] .welcome-veil{opacity:0;visibility:hidden}
+.welcome{position:fixed;z-index:4;left:50%;top:53%;transform:translate(-50%,-50%);width:min(620px,calc(100% - 36px));padding:clamp(28px,5vw,58px);text-align:center;transition:opacity .65s,transform .65s,visibility .65s}
+.glass-surface{background:rgba(248,251,252,.66);border:1px solid #ffffffc7;box-shadow:0 24px 80px #263a6624;backdrop-filter:blur(22px);border-radius:26px}
+.eyebrow{color:#566c75;margin:0 0 16px}
+.welcome h1{font-size:clamp(32px,5.5vw,58px);line-height:1.04;letter-spacing:-.055em;margin:0;color:#20323a}
+.welcome-subtitle{color:#4d626a;margin:16px 0 30px;font-size:15px}
+.primary-button{border:0;border-radius:999px;padding:15px 23px;background:#263d46;color:white;font-weight:700;cursor:pointer;box-shadow:0 8px 24px #233c462e}
+#app[data-phase="explore"] .welcome{opacity:0;visibility:hidden;transform:translate(-50%,-46%) scale(.97)}
+
+/* ---- detail panel -------------------------------------------------------
+   Decision 2: light frosted glass, dark text, strong readability. */
+.project-panel{position:fixed;z-index:6;top:50%;right:clamp(18px,7vw,110px);transform:translate(18px,-50%);width:min(420px,42vw);padding:30px;opacity:0;visibility:hidden;transition:opacity .4s,transform .5s,visibility .4s;background:rgba(248,251,252,.92);backdrop-filter:blur(24px) saturate(1.1)}
+.panel-visible{opacity:1;visibility:visible;transform:translate(0,-50%)}
+.project-panel h2{font-size:clamp(24px,3vw,36px);line-height:1.08;letter-spacing:-.045em;margin:0 0 16px;color:#16262d}
+.project-description{color:#2b3f47;font-size:15px;line-height:1.65;max-width:60ch;margin:0}
+.technology-list{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0}
+.technology-chip{border:1px solid #47687340;background:#ffffffd0;color:#2f4852;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:650}
+.project-status,.panel-hint{color:#51666e;font-size:12px}
+.project-status{margin:0}
+.panel-hint{margin:22px 0 0}
+
+/* ---- misc overlays -------------------------------------------------------
+   pointer-events:none so taps beside them still reach the canvas (and can close the panel). */
+.hint{position:fixed;z-index:3;bottom:24px;left:50%;transform:translate(-50%,8px);opacity:0;color:#4f656d;font-size:12px;transition:.4s;text-align:center;width:calc(100% - 30px);pointer-events:none}
+#app[data-phase="explore"] .hint{opacity:1;transform:translate(-50%,0)}
+.loading{position:fixed;inset:auto 0 22px;text-align:center;z-index:10;color:#61757c;font-size:12px;pointer-events:none}
+.error-message{position:fixed;z-index:20;inset:auto 16px 16px;padding:14px;border-radius:12px;background:#fff0ef;color:#8d3028;font-size:13px}
+
+/* ---- Decision 5: stack below 768px OR in portrait.
+   Keep this query identical to STACKED_QUERY in src/core/viewport.js. */
+@media (max-width:767px),(orientation:portrait){
+  .topbar{padding:14px 16px}
+  .brand-mark{width:40px;height:40px}
+  .welcome{top:52%;border-radius:20px}
+  .welcome-subtitle{font-size:13px}
+  .project-panel{top:auto;bottom:14px;right:12px;left:12px;width:auto;max-height:47vh;overflow:auto;padding:20px;border-radius:20px;transform:translateY(16px)}
+  .panel-visible{transform:translateY(0)}
+  .project-panel h2{font-size:25px}
+  .project-description{font-size:14px}
+  .panel-hint{margin-top:14px}
+  .hint{bottom:14px;font-size:11px}
+}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}

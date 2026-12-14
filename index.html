@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#e9eef0"><title>My World — 3D Portfolio</title></head>
+<body><div id="app" data-phase="welcome">
+<canvas id="world" aria-label="Interactive 3D project gallery"></canvas>
+<header class="topbar"><div class="brand-mark" id="brand-mark">R</div><div class="topbar-right"><span class="mode-label" id="mode-label">AUTO</span><button class="glass-button" id="auto-toggle" type="button" aria-pressed="true">Auto: On</button></div></header>
+<div class="welcome-veil" id="welcome-veil" aria-hidden="true"></div>
+<section class="welcome glass-surface" id="welcome"><p class="eyebrow">A 3D INTERACTIVE EXPERIENCE</p><h1 id="welcome-title">Welcome to My World.</h1><p class="welcome-subtitle" id="welcome-subtitle">Explore my projects and creativity.</p><button class="primary-button" id="start-button">Start Exploring ↗</button></section>
+<section class="project-panel glass-surface" id="project-panel" role="dialog" aria-modal="false" aria-labelledby="project-title" aria-hidden="true"><p class="eyebrow" id="project-category">PROJECT</p><h2 id="project-title"></h2><p class="project-description" id="project-description"></p><div class="technology-list" id="technology-list"></div><p class="project-status" id="project-status" hidden></p><p class="panel-hint">Select the screen again or tap outside to close</p></section>
+<div class="hint" id="navigation-hint">Scroll to move · Select a screen to explore</div><div class="loading" id="loading">Preparing your gallery…</div><div class="error-message" id="error-message" hidden></div>
+</div><script type="module" src="/src/main.js"></script></body></html>
