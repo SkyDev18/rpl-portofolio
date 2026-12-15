@@ -130,7 +130,7 @@ projects:
   - id: "16"
     title: "Verlanso"
     category: "Games"
-    image: "assets/IMG-20261215-WA0002.jpg"
+    image: "assets/game.jpg"
     description: "Card game turn base RPG"
     technologies: ["HTML", "CSS", "JavaScript"]
     status: "Setelai"
