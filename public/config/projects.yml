@@ -128,11 +128,11 @@ projects:
     technologies: ["Scratch"]
     status: "Selesai"
   - id: "16"
-    title: "Game Yuda"
+    title: "Verlanso"
     category: "Games"
-    image: "assets/"
-    description: " "
-    technologies: ["File Game"]
+    image: "assets/IMG-20261215-WA0002.jpg"
+    description: "Card game turn base RPG"
+    technologies: ["HTML", "CSS", " JavaScript]
     status: "Setelai"
   - id: "17"
     title: "Python Deteksi Angka"
